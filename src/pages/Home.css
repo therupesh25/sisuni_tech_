@@ -1,6 +1,4 @@
-/* =========================
-   Reset & Base Styles
-========================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -8,23 +6,196 @@
 }
 
 html, body {
-  overflow-x: hidden;
+  overflow-x: visible;
   font-family: "Poppins", sans-serif;
   padding: 10px;
 }
 
-/* =========================
-   Home Section
-========================= */
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6rem 8%;
+  background: linear-gradient(135deg, #020024, #0c0c0c, #0b0b0b);
+  color: white;
+  min-height: 10vh;
+  position: relative;
+  z-index: 0;
+}
+
+.hero-text {
+  max-width: 600px;
+  margin-left: 20px;
+  z-index: 1;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-right: 5rem;
+  background: linear-gradient(90deg, #00d4ff, #00ff9d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: 1.25rem;
+  color: #d1eaff;
+  margin-left: 5rem;
+  margin-bottom: 4rem;
+  line-height: 1.6;
+}
+
+.hero-animation {
+  width: 550px;
+  height: 500px;
+  flex-shrink: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative glowing circles behind globe */
+.hero-animation::before,
+.hero-animation::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+}
+
+.hero-animation::before {
+  width: 400px;
+  height: 400px;
+  background: rgba(0, 212, 255, 0.4);
+  top: -50px;
+  left: -100px;
+}
+
+.hero-animation::after {
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 255, 157, 0.3);
+  bottom: -50px;
+  right: -50px;
+}
+
+/* Responsive but KEEP left-right layout */
+@media (max-width: 992px) {
+  .home-hero {
+    flex-direction: row; /* keep left and right always */
+    padding: 3rem 4%;
+    gap: 1rem;
+  }
+
+  .hero-text {
+    max-width: 50%;
+  }
+
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+  }
+
+  .hero-animation {
+    width: 50%;
+    height: 350px;
+  }
+}
+
+.intro-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  margin-top:48rem;
+  
+  background: linear-gradient(135deg, #fbfbfb, #cdd5e0);
+  text-align: center;
+}
+
+/* Text Styling */
+.intro-content h1 {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.4;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  animation: fadeInUp 1.2s ease-in-out;
+}
+
+/* Highlighted W */
+.intro-content .highlight {
+  font-size: 3rem;
+  color: #0077ff;
+  font-weight: 800;
+  animation: bounce 2s infinite;
+  display: inline-block;
+}
+
+/* Gradient word */
+.intro-content .gradient {
+  background: linear-gradient(90deg, #0077ff, #00c6ff, #00ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .intro-content h1 {
+    font-size: 2rem;
+  }
+  .intro-content .highlight {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-content h1 {
+    font-size: 1.6rem;
+  }
+}
+
 .home {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6rem 5%;
+  padding: 4rem 5%;
   background: #fff;
   gap: 2rem;
+
   flex-wrap: wrap;
-  margin-bottom: 4rem; /* spacing below home */
+  margin-bottom: 4rem; 
 }
 
 .home-left {
@@ -151,47 +322,9 @@ html, body {
 /* =========================
    Home Hero Section
 ========================= */
-.home-hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 5rem 5%;
-  background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
-  color: white;
-  gap: 2rem;
-  flex-wrap: wrap;
-  margin-bottom: 4rem;
-}
 
-.hero-text {
-  margin-left: 3rem;
-  flex: 1;
-  min-width: 280px;
-}
+/* Why Choose Us Section */
 
-.hero-text h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-
-.hero-text p {
-  font-size: 1.1rem;
-  color: #bbbbbb;
-}
-
-.hero-animation {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 280px;
-}
-
-/* =========================
-   Why Choose Us Section
-========================= */
 .why-choose {
   padding: 5rem 5%;
   text-align: center;
@@ -250,9 +383,6 @@ html, body {
   line-height: 1.5;
 }
 
-/* =========================
-   Responsive
-========================= */
 @media (max-width: 992px) {
   .home, .home-hero {
     flex-direction: column;

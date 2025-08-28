@@ -30,18 +30,7 @@ import {
 } from "lucide-react";
 
 const sections = [
-  {
-    tag: "TRANSFORMING IDEAS INTO POWERFUL WEB SOLUTIONS",
-    title: ["From vision", "to apps that amaze"],
-    description:
-      "Businesses evolve continuously to survive, grow, sustain, and thrive, and we are here to serve you from shaping your initial idea to creating web apps that delight your customers. Collaborating with our domain experts and leveraging cutting-edge technologies, we envision and design futuristic web apps that streamline your complex core systems.",
-    features: [
-      { icon: <Layout size={28} />, title: "Slick Websites", description: "Crafting digital experiences that captivate", color: "blue" },
-      { icon: <Code size={28} />, title: "Smooth Web Apps", description: "Flawless user journey with speed and usability", color: "orange" },
-    ],
-    imgAlt: "Developer Setup",
-    imgSrc: "",
-  },
+  
   {
     tag: "TRANSFORMING IDEAS INTO POWERFUL WEB SOLUTIONS",
     title: ["From vision", "to apps that amaze"],
@@ -104,14 +93,24 @@ const Home = () => {
       {/* Hero Section */}
       <div className="home-hero">
         <div className="hero-text">
-          <h1>
-            Invest in Dreams, <br />
+          <h1 style={{marginLeft: "1%"}}>
+            Invest in Dreams,<br />
             Harvest Success
           </h1>
-          <p>Fuel the future by backing bold ideas today.</p>
+          <p style={{marginLeft: "1.5%"}}>Fuel the future by backing bold ideas today.</p>
         </div>
         <div className="hero-animation"><Globe /></div>
       </div>
+     
+     <section class="intro-section">
+  <div class="intro-content">
+    <h1>
+      <span class="highlight">W</span>e work to turn ideas into reality —
+      <br />
+      delivering <span class="gradient">innovative services</span>
+    </h1>
+  </div>
+</section>
 
       {/* Sections */}
       {sections.map((section, index) => (
@@ -140,6 +139,7 @@ const Home = () => {
             <img src={section.imgSrc} alt={section.imgAlt} />
           </div>
         </div>
+
       ))}
 
       {/* Why Choose Us */}

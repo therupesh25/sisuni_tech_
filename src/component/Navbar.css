@@ -1,51 +1,76 @@
-
-/* HomeHero.css */
 .home-hero {
-  position: absolute;            /* Use absolute to avoid fixed scrolling issues */
+  position: absolute;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
   background: #0a0a0a;
   display: flex;
+  flex-direction: row;       /* always row */
+  flex-wrap: nowrap;         /* prevent wrapping */
   justify-content: space-between;
   align-items: center;
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  z-index: 1;                    /* sits under navbar text */
-  overflow: hidden;              /* Prevent scrolling inside hero */
+  z-index: 1;
+  overflow: hidden;
 }
 
+/* Left Content */
 .hero-content {
   flex: 1;
-  color: #fff;                 /* White text for dark background */
+  color: #fff;
   font-size: 2.5rem;
   line-height: 1.2;
+  margin-left: 20px;
   z-index: 2;
+  min-width: 45%;   /* reserve left side */
 }
 
+/* Right Globe */
 .hero-globe {
   flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 45%;   /* reserve right side */
+}
+
+/* Responsive: keep left-right even on small screens */
+@media (max-width: 768px) {
+  .home-hero {
+    flex-direction: row;       /* keep side by side */
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .hero-content {
+    font-size: 1.4rem;         /* smaller text for mobile */
+    min-width: 50%;
+  }
+
+  .hero-globe {
+    min-width: 50%;
+    transform: scale(0.8);     /* shrink globe for mobile */
+  }
 }
 
 /* Navbar in dark mode while over hero */
 .navbar {
   position: fixed;
   top: 0;
+  padding: 50px;
   width: 100%;
-  background: transparent;    /* No background (overlay on dark hero) */
-  color: #fff;                /* White text */
+  background: transparent;    
+  color: #fff;                
   transition: background 0.3s ease, color 0.3s ease;
   z-index: 10;
 }
 
 .navbar.scrolled {
-  background: #fff;           /* Normal background after hero */
-  color: #000;                /* Switch to black text */
+  background: #fff;           
+  color: #000;               
 }
 
 .navbar {
@@ -62,7 +87,7 @@
 
 .navbar.dark {
   background: transparent;
-  color: white;
+  color: rgb(107, 107, 107);
 }
 
 .navbar.light {
@@ -91,7 +116,7 @@
   width: 20px;
   height: 0px;
   margin: 0px;
-  background: currentColor;
+  background: black;
   transition: all 0.3s;
 }
 
@@ -135,7 +160,7 @@
 
 /* Light mode */
 .navbar-light {
-  background: #fff;
+  background: #101010;
   color: #111;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
@@ -182,14 +207,23 @@
   cursor: pointer;
   gap: 5px;
 }
-
-.line {
+/* Bright hamburger lines */
+.hamburger .line {
   width: 25px;
   height: 3px;
-  background: currentColor;
+  background: #0b0b0b;  
   transition: 0.3s;
 }
 
+/* When navbar is in light mode */
+.navbar-light .hamburger .line {
+  background: #0f0f0f;   
+}
+
+/* When navbar is in dark mode */
+.navbar-dark .hamburger .line {
+  background: #101010;
+}
 /* Mobile */
 @media (max-width: 768px) {
   .navbar-menu {
