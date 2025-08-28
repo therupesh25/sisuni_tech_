@@ -1,5 +1,5 @@
 import React from "react";
-import "./about.css"; // optional external CSS
+import "./about.css"; 
 
 function About() {
   return (
